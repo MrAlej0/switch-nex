@@ -136,6 +136,12 @@ func TestOpenPakClaimIsOptional(t *testing.T) {
 		t.Errorf("claim = %q, want nx2.bound", got)
 	}
 	// A bare claim passes through as itself.
+	if got := openpakClaim(jwt(t, map[string]any{"nnex": "nx2.citron"})); got != "nx2.citron" {
+		t.Errorf("Citron claim = %q", got)
+	}
+	if got := openpakClaim(jwt(t, map[string]any{"npid": "7"})); got != "" {
+		t.Errorf("a bare npid became a claim: %q", got)
+	}
 	if got := openpakClaim("nx2.bare"); got != "nx2.bare" {
 		t.Errorf("bare claim = %q", got)
 	}

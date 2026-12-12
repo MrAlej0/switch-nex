@@ -233,9 +233,13 @@ func openpakClaim(idToken string) string {
 	}
 	var claims struct {
 		OpenPak string `json:"openpak"`
+		NNEX    string `json:"nnex"` // the same nx2 token, under the name Citron uses
 	}
 	if json.Unmarshal(payload, &claims) != nil {
 		return ""
+	}
+	if claims.OpenPak == "" {
+		return claims.NNEX
 	}
 	return claims.OpenPak
 }
