@@ -1,4 +1,5 @@
-FROM alpine:3.20
+FROM gcr.io/distroless/static-debian13:nonroot
+USER 0:0
 WORKDIR /app
 COPY switch-nexd-arm64 /app/switch-nexd
 ENTRYPOINT ["/app/switch-nexd"]
